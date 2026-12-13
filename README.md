@@ -2,7 +2,7 @@
 
 InterviewAce is an agentic mock-interview coach for **DSA, DBMS/SQL, System Design and HR/Behavioral** interviews. It asks verified questions, grades answers against hidden rubrics, runs SQL answers in a read-only sandbox, explains concepts from its own notes (RAG), adapts the next question to your answer, remembers your progress across chats, and works in English, Roman Urdu or a mix.
 
-Built for the PUCIT *Agentic AI* project (submission guidelines, December 2026).
+
 
 ---
 
