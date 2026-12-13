@@ -1,0 +1,817 @@
+[
+ {
+  "id": "dsa-01",
+  "domain": "dsa",
+  "topic": "hashing",
+  "difficulty": "easy",
+  "type": "concept",
+  "question": "Given an array of integers and a target, how would you find two numbers that add up to the target? Explain your approach and its complexity.",
+  "key_points": [
+   "brute force O(n^2) with two loops",
+   "hash map of seen values",
+   "check target - x before inserting x",
+   "O(n) time, O(n) space"
+  ],
+  "reference_answer": "Brute force checks every pair in O(n^2). Better: one pass with a hash map from value to index; for each x, if target - x is in the map we found the pair, otherwise store x. This is O(n) time and O(n) extra space.",
+  "related_problem": "Two Sum"
+ },
+ {
+  "id": "dsa-02",
+  "domain": "dsa",
+  "topic": "complexity",
+  "difficulty": "easy",
+  "type": "concept",
+  "question": "What is Big-O notation, and what is the time complexity of binary search? Why?",
+  "key_points": [
+   "describes growth of time or space with input size",
+   "ignores constants",
+   "binary search halves the search space",
+   "O(log n)",
+   "requires sorted input"
+  ],
+  "reference_answer": "Big-O describes how running time or memory grows as input size grows, ignoring constants. Binary search halves the sorted search range each step, so after log2(n) steps one element is left: O(log n).",
+  "related_problem": "Binary Search"
+ },
+ {
+  "id": "dsa-03",
+  "domain": "dsa",
+  "topic": "linked lists",
+  "difficulty": "easy",
+  "type": "concept",
+  "question": "How would you detect whether a singly linked list has a cycle using O(1) extra space?",
+  "key_points": [
+   "Floyd's slow and fast pointers",
+   "fast moves two steps, slow one",
+   "they meet if there is a cycle",
+   "fast reaches null if no cycle",
+   "O(n) time, O(1) space"
+  ],
+  "reference_answer": "Use Floyd's algorithm: slow moves one node and fast moves two. If fast reaches null there is no cycle; if they meet, there is a cycle. O(n) time and O(1) space.",
+  "related_problem": "Linked List Cycle"
+ },
+ {
+  "id": "dsa-04",
+  "domain": "dsa",
+  "topic": "stacks",
+  "difficulty": "easy",
+  "type": "concept",
+  "question": "How would you check whether a string of brackets like '({[]})' is valid?",
+  "key_points": [
+   "use a stack",
+   "push opening brackets",
+   "on a closing bracket, pop and check it matches",
+   "invalid if stack empty on close or non-empty at end",
+   "O(n)"
+  ],
+  "reference_answer": "Scan the string with a stack: push opening brackets; for a closing bracket the stack top must be the matching opener, otherwise invalid. At the end the stack must be empty. O(n) time and space.",
+  "related_problem": "Valid Parentheses"
+ },
+ {
+  "id": "dsa-05",
+  "domain": "dsa",
+  "topic": "sliding window",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "Find the length of the longest substring without repeating characters. What technique would you use and what is its complexity?",
+  "key_points": [
+   "sliding window with left and right pointers",
+   "set or map of characters in the window",
+   "move left past the previous occurrence on a repeat",
+   "track maximum window size",
+   "O(n) time"
+  ],
+  "reference_answer": "Use a sliding window: expand right; when the new character already appears in the window, move left past its last position (a map stores last index). Track the maximum window length. Each pointer moves at most n times: O(n).",
+  "related_problem": "Longest Substring Without Repeating Characters"
+ },
+ {
+  "id": "dsa-06",
+  "domain": "dsa",
+  "topic": "trees",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "How do you check whether a binary tree is a valid binary search tree? What is a common mistake?",
+  "key_points": [
+   "pass a valid (low, high) range down the recursion",
+   "every node must be within the range",
+   "common mistake: only comparing with direct children",
+   "inorder traversal must be strictly increasing",
+   "O(n)"
+  ],
+  "reference_answer": "Recurse with bounds: the root may be any value; the left child gets (low, node.val) and the right child gets (node.val, high). Checking only a node against its children is wrong because a deeper node can break the rule. Alternatively, an inorder traversal must be strictly increasing. O(n).",
+  "related_problem": "Validate Binary Search Tree"
+ },
+ {
+  "id": "dsa-07",
+  "domain": "dsa",
+  "topic": "graphs",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "Given a grid of '1' (land) and '0' (water), how would you count the number of islands?",
+  "key_points": [
+   "traverse each cell",
+   "when finding unvisited land, start DFS or BFS",
+   "mark all connected land as visited",
+   "count how many traversals start",
+   "O(rows x cols)"
+  ],
+  "reference_answer": "Loop over all cells; when a '1' that is not visited is found, increase the count and run DFS or BFS to mark all four-directionally connected land as visited. Each cell is processed once, so O(rows x cols).",
+  "related_problem": "Number of Islands"
+ },
+ {
+  "id": "dsa-08",
+  "domain": "dsa",
+  "topic": "graphs",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "You have courses with prerequisites. How do you decide whether all courses can be finished?",
+  "key_points": [
+   "model as a directed graph",
+   "a cycle means impossible",
+   "topological sort with Kahn's algorithm (in-degrees and a queue) or DFS with colours",
+   "count processed nodes equals number of courses",
+   "O(V + E)"
+  ],
+  "reference_answer": "Build a directed graph from prerequisite to course. All courses can be finished exactly when the graph has no cycle. Use Kahn's algorithm: start with in-degree 0 nodes, remove them and reduce neighbours' in-degrees; if all nodes get processed there is no cycle. O(V + E).",
+  "related_problem": "Course Schedule"
+ },
+ {
+  "id": "dsa-09",
+  "domain": "dsa",
+  "topic": "dynamic programming",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "How would you find the minimum number of coins needed to make an amount, given coin denominations? Why does a greedy approach fail?",
+  "key_points": [
+   "dynamic programming over amounts",
+   "dp[a] = min(dp[a - c] + 1) for each coin c",
+   "dp[0] = 0, unreachable = infinity",
+   "greedy fails for coins like [1,3,4] and amount 6",
+   "O(amount x coins)"
+  ],
+  "reference_answer": "Use bottom-up DP: dp[0] = 0, and for every amount a, dp[a] = min over coins c <= a of dp[a - c] + 1; return -1 if unreachable. Greedy can fail: with coins [1,3,4] and amount 6, greedy picks 4+1+1 (3 coins) but 3+3 needs 2. Time O(amount x number of coins).",
+  "related_problem": "Coin Change"
+ },
+ {
+  "id": "dsa-10",
+  "domain": "dsa",
+  "topic": "dynamic programming",
+  "difficulty": "easy",
+  "type": "concept",
+  "question": "Explain how you would count the ways to climb n stairs if you can take 1 or 2 steps at a time.",
+  "key_points": [
+   "recurrence ways(n) = ways(n-1) + ways(n-2)",
+   "base cases",
+   "memoisation or bottom-up",
+   "space can be reduced to two variables",
+   "O(n) time"
+  ],
+  "reference_answer": "The last step is either 1 or 2 stairs, so ways(n) = ways(n-1) + ways(n-2) with ways(1)=1 and ways(2)=2 (a Fibonacci pattern). Compute bottom-up in O(n) time and O(1) space with two variables.",
+  "related_problem": "Climbing Stairs"
+ },
+ {
+  "id": "dsa-11",
+  "domain": "dsa",
+  "topic": "sorting",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "Compare merge sort and quick sort. When would you prefer each?",
+  "key_points": [
+   "merge sort O(n log n) always, stable, O(n) extra space",
+   "quick sort O(n log n) average, O(n^2) worst, in place, not stable",
+   "random pivot reduces worst case",
+   "merge sort for linked lists or when stability matters",
+   "quick sort often faster in practice for arrays"
+  ],
+  "reference_answer": "Merge sort is always O(n log n), stable, but needs O(n) extra space; it suits linked lists and cases needing stability. Quick sort is O(n log n) on average but O(n^2) in the worst case, sorts in place and is usually faster on arrays; a random pivot makes the worst case unlikely."
+ },
+ {
+  "id": "dsa-12",
+  "domain": "dsa",
+  "topic": "heaps",
+  "difficulty": "hard",
+  "type": "concept",
+  "question": "How would you find the k most frequent elements in an array faster than sorting everything?",
+  "key_points": [
+   "count frequencies with a hash map",
+   "min-heap of size k",
+   "or bucket sort by frequency",
+   "O(n log k) with heap, O(n) with buckets",
+   "explain trade-offs"
+  ],
+  "reference_answer": "Count frequencies with a hash map, then keep a min-heap of size k keyed by frequency (pop when size exceeds k): O(n log k). Alternatively bucket sort by frequency (index = count) for O(n). Both beat sorting all elements in O(n log n).",
+  "related_problem": "Top K Frequent Elements"
+ },
+ {
+  "id": "dbms-01",
+  "domain": "dbms",
+  "topic": "keys",
+  "difficulty": "easy",
+  "type": "concept",
+  "question": "What is the difference between a primary key and a foreign key? Give an example.",
+  "key_points": [
+   "primary key uniquely identifies a row",
+   "primary key is unique and not null",
+   "foreign key references another table's primary key",
+   "foreign key enforces referential integrity",
+   "example such as orders.customer_id"
+  ],
+  "reference_answer": "A primary key uniquely identifies each row and cannot be null or duplicated. A foreign key is a column that refers to a primary key in another table and enforces referential integrity, e.g. orders.customer_id refers to customers.id, so an order cannot point to a missing customer."
+ },
+ {
+  "id": "dbms-02",
+  "domain": "dbms",
+  "topic": "normalization",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "Explain 1NF, 2NF and 3NF with a short example.",
+  "key_points": [
+   "1NF atomic values, no repeating groups",
+   "2NF no partial dependency on part of a composite key",
+   "3NF no transitive dependency",
+   "example moving department name to its own table",
+   "purpose: reduce redundancy and anomalies"
+  ],
+  "reference_answer": "1NF: atomic values, no repeating groups. 2NF: in 1NF and every non-key column depends on the whole composite key, not part of it. 3NF: in 2NF and no non-key column depends on another non-key column. Example: employees(id, dept_id, dept_name) violates 3NF because dept_name depends on dept_id; move it to departments(id, name). Normalization reduces redundancy and update anomalies."
+ },
+ {
+  "id": "dbms-03",
+  "domain": "dbms",
+  "topic": "transactions",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "What are the ACID properties of a transaction?",
+  "key_points": [
+   "Atomicity all or nothing",
+   "Consistency constraints preserved",
+   "Isolation concurrent transactions do not interfere",
+   "Durability committed data survives failures",
+   "example such as bank transfer"
+  ],
+  "reference_answer": "Atomicity: all operations happen or none do. Consistency: the database moves from one valid state to another. Isolation: concurrent transactions behave as if run one at a time (to a chosen isolation level). Durability: once committed, changes survive crashes, usually via a log. A bank transfer debit and credit is the classic example."
+ },
+ {
+  "id": "dbms-04",
+  "domain": "dbms",
+  "topic": "indexing",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "What is a database index, and what are its trade-offs?",
+  "key_points": [
+   "data structure (usually B+ tree) to speed lookups",
+   "avoids full table scan",
+   "clustered vs non-clustered",
+   "slows down inserts/updates and uses storage",
+   "index columns used in WHERE/JOIN/ORDER BY"
+  ],
+  "reference_answer": "An index is a separate structure, usually a B+ tree, that lets the database find rows in O(log n) instead of scanning the whole table. Clustered indexes order the table itself; non-clustered indexes point to rows. Indexes speed reads but slow writes and use storage, so index columns used often in WHERE, JOIN and ORDER BY."
+ },
+ {
+  "id": "dbms-05",
+  "domain": "dbms",
+  "topic": "er diagrams",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "How do you convert a many-to-many relationship, such as students and courses, from an ER diagram into tables?",
+  "key_points": [
+   "create a junction (bridge) table",
+   "junction holds foreign keys to both tables",
+   "composite primary key of both foreign keys",
+   "can store relationship attributes like grade",
+   "one-to-many puts the foreign key on the many side"
+  ],
+  "reference_answer": "Create a junction table, e.g. enrollments(student_id, course_id), with foreign keys to students and courses and a composite primary key of the two. Relationship attributes such as grade go in the junction table. (For one-to-many, the foreign key goes on the many side.)"
+ },
+ {
+  "id": "dbms-06",
+  "domain": "dbms",
+  "topic": "joins",
+  "difficulty": "easy",
+  "type": "sql",
+  "question": "Using the sample database, list every employee's name together with their department name. Employees without a department should still appear.",
+  "key_points": [
+   "LEFT JOIN from employees to departments",
+   "join on employees.department_id = departments.id",
+   "select employee name and department name",
+   "Danish Iqbal appears with NULL department"
+  ],
+  "reference_answer": "SELECT e.name, d.name AS department FROM employees e LEFT JOIN departments d ON e.department_id = d.id;",
+  "reference_query": "SELECT e.name, d.name AS department FROM employees e LEFT JOIN departments d ON e.department_id = d.id ORDER BY e.id;"
+ },
+ {
+  "id": "dbms-07",
+  "domain": "dbms",
+  "topic": "aggregation",
+  "difficulty": "easy",
+  "type": "sql",
+  "question": "Using the sample database, show each department name with its number of employees, only for departments with more than 2 employees.",
+  "key_points": [
+   "JOIN employees and departments",
+   "GROUP BY department",
+   "COUNT employees",
+   "HAVING COUNT(*) > 2 (not WHERE)"
+  ],
+  "reference_answer": "SELECT d.name, COUNT(*) AS employees FROM employees e JOIN departments d ON e.department_id = d.id GROUP BY d.name HAVING COUNT(*) > 2;",
+  "reference_query": "SELECT d.name, COUNT(*) AS employees FROM employees e JOIN departments d ON e.department_id = d.id GROUP BY d.name HAVING COUNT(*) > 2 ORDER BY d.name;"
+ },
+ {
+  "id": "dbms-08",
+  "domain": "dbms",
+  "topic": "joins",
+  "difficulty": "easy",
+  "type": "sql",
+  "question": "Using the sample database, find the customers who have never placed an order.",
+  "key_points": [
+   "LEFT JOIN customers to orders and keep rows with NULL order id",
+   "or NOT EXISTS / NOT IN subquery",
+   "returns Saba Textiles and Iqra Books"
+  ],
+  "reference_answer": "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;",
+  "reference_query": "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL ORDER BY c.name;"
+ },
+ {
+  "id": "dbms-09",
+  "domain": "dbms",
+  "topic": "self join",
+  "difficulty": "medium",
+  "type": "sql",
+  "question": "Using the sample database, list employees who earn more than their manager, with both salaries.",
+  "key_points": [
+   "self join employees e JOIN employees m ON e.manager_id = m.id",
+   "compare e.salary > m.salary",
+   "Zainab Ali earns more than Hina Raza"
+  ],
+  "reference_answer": "SELECT e.name, e.salary, m.name AS manager, m.salary AS manager_salary FROM employees e JOIN employees m ON e.manager_id = m.id WHERE e.salary > m.salary;",
+  "reference_query": "SELECT e.name, e.salary, m.name AS manager, m.salary AS manager_salary FROM employees e JOIN employees m ON e.manager_id = m.id WHERE e.salary > m.salary ORDER BY e.name;"
+ },
+ {
+  "id": "dbms-10",
+  "domain": "dbms",
+  "topic": "subqueries",
+  "difficulty": "medium",
+  "type": "sql",
+  "question": "Using the sample database, find the second highest distinct salary among all employees.",
+  "key_points": [
+   "distinct salaries",
+   "ORDER BY salary DESC with LIMIT/OFFSET, or MAX below the MAX",
+   "handle duplicates",
+   "answer 310000"
+  ],
+  "reference_answer": "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees);",
+  "reference_query": "SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1;"
+ },
+ {
+  "id": "dbms-11",
+  "domain": "dbms",
+  "topic": "window functions",
+  "difficulty": "hard",
+  "type": "sql",
+  "question": "Using the sample database, find the highest-paid employee in each department (department name, employee name, salary).",
+  "key_points": [
+   "rank within each department (window function or correlated subquery)",
+   "PARTITION BY department ORDER BY salary DESC",
+   "keep rank 1",
+   "handle ties"
+  ],
+  "reference_answer": "WITH r AS (SELECT d.name AS department, e.name, e.salary, RANK() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) AS rk FROM employees e JOIN departments d ON e.department_id = d.id) SELECT department, name, salary FROM r WHERE rk = 1;",
+  "reference_query": "WITH r AS (SELECT d.name AS department, e.name, e.salary, RANK() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) AS rk FROM employees e JOIN departments d ON e.department_id = d.id) SELECT department, name, salary FROM r WHERE rk = 1 ORDER BY department;"
+ },
+ {
+  "id": "dbms-12",
+  "domain": "dbms",
+  "topic": "aggregation",
+  "difficulty": "medium",
+  "type": "sql",
+  "question": "Using the sample database, show each customer's name and total order amount, highest total first, only for customers who ordered.",
+  "key_points": [
+   "JOIN customers and orders",
+   "SUM(amount)",
+   "GROUP BY customer",
+   "ORDER BY total DESC"
+  ],
+  "reference_answer": "SELECT c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.name ORDER BY total DESC;",
+  "reference_query": "SELECT c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.name ORDER BY total DESC;",
+  "order_matters": true
+ },
+ {
+  "id": "system_design-01",
+  "domain": "system_design",
+  "topic": "url shortener",
+  "difficulty": "medium",
+  "type": "design",
+  "question": "Design a URL shortening service like bit.ly. Start with requirements.",
+  "key_points": [
+   "functional and non-functional requirements",
+   "short code generation (base62 or hash with collision handling)",
+   "key-value store mapping code to URL",
+   "cache for popular codes",
+   "read-heavy, redirects with 301/302",
+   "scale estimates"
+  ],
+  "reference_answer": "Clarify requirements (shorten, redirect, optional expiry; low latency, high availability, read-heavy). Generate codes by base62-encoding a unique ID or hashing with collision checks. Store code → URL in a key-value store, cache hot codes in Redis, put stateless app servers behind a load balancer, and redirect with 301/302. Estimate QPS and storage to size it."
+ },
+ {
+  "id": "system_design-02",
+  "domain": "system_design",
+  "topic": "rate limiting",
+  "difficulty": "medium",
+  "type": "design",
+  "question": "How would you design a rate limiter for an API (for example, 100 requests per minute per user)?",
+  "key_points": [
+   "where it sits (gateway/middleware)",
+   "algorithm: token bucket or sliding window",
+   "counters in a shared store like Redis",
+   "return HTTP 429",
+   "distributed consistency and atomic operations"
+  ],
+  "reference_answer": "Place the limiter in the API gateway or middleware. Use a token bucket or sliding-window counter per user/IP stored in Redis so all servers share state; update atomically (Lua script or INCR with expiry). Reject excess requests with HTTP 429 and a Retry-After header."
+ },
+ {
+  "id": "system_design-03",
+  "domain": "system_design",
+  "topic": "caching",
+  "difficulty": "easy",
+  "type": "concept",
+  "question": "What is caching, and what is the difference between cache-aside and write-through?",
+  "key_points": [
+   "store frequently read data in memory to reduce latency/DB load",
+   "cache-aside: app reads cache, on miss loads DB and fills cache",
+   "write-through: write cache and DB together",
+   "eviction (LRU) and TTL",
+   "stale data trade-off"
+  ],
+  "reference_answer": "A cache keeps frequently read data in fast memory. Cache-aside: the application checks the cache and on a miss reads the database and stores the result. Write-through: every write updates cache and database together, keeping them consistent but slowing writes. Use eviction policies like LRU and TTLs to control staleness."
+ },
+ {
+  "id": "system_design-04",
+  "domain": "system_design",
+  "topic": "scaling",
+  "difficulty": "easy",
+  "type": "concept",
+  "question": "Explain vertical vs horizontal scaling and what a load balancer does.",
+  "key_points": [
+   "vertical: bigger machine, limit and single point of failure",
+   "horizontal: more machines",
+   "stateless servers needed for horizontal scaling",
+   "load balancer distributes traffic and does health checks",
+   "algorithms such as round robin or least connections"
+  ],
+  "reference_answer": "Vertical scaling adds resources to one machine; it is simple but limited and a single point of failure. Horizontal scaling adds machines and needs stateless servers. A load balancer spreads requests across them (round robin, least connections) and removes unhealthy servers via health checks."
+ },
+ {
+  "id": "system_design-05",
+  "domain": "system_design",
+  "topic": "databases",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "What are database replication and sharding, and when would you use each?",
+  "key_points": [
+   "replication copies data (primary-replica) for read scaling and availability",
+   "replication lag / eventual consistency",
+   "sharding splits data by a shard key for write and storage scaling",
+   "choose a shard key that avoids hot spots",
+   "consistent hashing"
+  ],
+  "reference_answer": "Replication copies the same data to several nodes: writes go to a primary, reads can go to replicas, improving read throughput and availability but with possible lag. Sharding splits data across databases by a shard key (e.g. user_id) to scale writes and storage; a good key spreads load evenly, and consistent hashing eases resharding."
+ },
+ {
+  "id": "system_design-06",
+  "domain": "system_design",
+  "topic": "chat",
+  "difficulty": "hard",
+  "type": "design",
+  "question": "Design a one-to-one chat application like WhatsApp.",
+  "key_points": [
+   "requirements: send/receive, online status, delivery/read receipts, history",
+   "WebSockets for real-time connections",
+   "message storage partitioned by conversation",
+   "handling offline users with push notifications",
+   "scaling connection servers and message ordering"
+  ],
+  "reference_answer": "Clients keep WebSocket connections to chat servers; a session service maps users to servers. Messages are stored in a database partitioned by conversation ID with timestamps or sequence numbers for ordering. Offline recipients get push notifications and fetch history on reconnect. Add delivery/read receipts, presence via heartbeats, and scale chat servers horizontally behind a load balancer."
+ },
+ {
+  "id": "system_design-07",
+  "domain": "system_design",
+  "topic": "news feed",
+  "difficulty": "hard",
+  "type": "design",
+  "question": "Design the news feed for a social network. How do you handle users with millions of followers?",
+  "key_points": [
+   "fan-out on write vs fan-out on read",
+   "precomputed feeds in cache",
+   "celebrity problem: hybrid approach",
+   "ranking",
+   "pagination"
+  ],
+  "reference_answer": "Fan-out on write pushes each new post into followers' cached feeds (fast reads, costly for celebrities). Fan-out on read builds the feed at request time (cheap writes, slower reads). Use a hybrid: fan-out on write for normal users and merge celebrity posts at read time. Store feeds in Redis, rank posts, and paginate with cursors."
+ },
+ {
+  "id": "system_design-08",
+  "domain": "system_design",
+  "topic": "messaging",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "Why would you add a message queue to a system? Give an example.",
+  "key_points": [
+   "decouple producers and consumers",
+   "absorb traffic spikes",
+   "background processing (emails, video)",
+   "retries and at-least-once delivery",
+   "idempotent consumers"
+  ],
+  "reference_answer": "A message queue (Kafka, RabbitMQ, SQS) decouples services: the producer enqueues work and returns quickly while consumers process it later. It smooths traffic spikes and enables retries. Example: an order service enqueues 'send confirmation email'. Consumers must be idempotent because messages may be delivered more than once."
+ },
+ {
+  "id": "hr-01",
+  "domain": "hr",
+  "topic": "introduction",
+  "difficulty": "easy",
+  "type": "behavioral",
+  "question": "Tell me about yourself.",
+  "key_points": [
+   "60-90 seconds",
+   "current status (degree/role)",
+   "2-3 relevant skills or projects",
+   "why this role",
+   "truthful, not a full CV recital"
+  ],
+  "reference_answer": "A strong answer briefly states who you are now, highlights two or three relevant skills or projects with evidence, and ends with why you want this role. It is truthful and stays under about 90 seconds."
+ },
+ {
+  "id": "hr-02",
+  "domain": "hr",
+  "topic": "strengths",
+  "difficulty": "easy",
+  "type": "behavioral",
+  "question": "What is your greatest strength?",
+  "key_points": [
+   "one or two strengths relevant to the job",
+   "a short real example as proof",
+   "link to the role"
+  ],
+  "reference_answer": "Name a strength relevant to the job and prove it with a short, real example, then connect it to how it would help in this role."
+ },
+ {
+  "id": "hr-03",
+  "domain": "hr",
+  "topic": "weaknesses",
+  "difficulty": "medium",
+  "type": "behavioral",
+  "question": "What is your biggest weakness?",
+  "key_points": [
+   "real but non-critical weakness",
+   "self-awareness",
+   "concrete steps taken to improve",
+   "evidence of progress",
+   "no disguised strength"
+  ],
+  "reference_answer": "Choose a genuine, non-critical weakness, explain how you noticed it, the concrete steps you are taking, and evidence of progress. Avoid disguised strengths like 'I work too hard'."
+ },
+ {
+  "id": "hr-04",
+  "domain": "hr",
+  "topic": "teamwork",
+  "difficulty": "medium",
+  "type": "behavioral",
+  "question": "Tell me about a time you had a conflict with a team member. How did you handle it?",
+  "key_points": [
+   "STAR structure",
+   "specific real situation",
+   "listening and understanding the other view",
+   "actions taken by you",
+   "outcome and lesson; no blaming"
+  ],
+  "reference_answer": "Use STAR: briefly set the situation and your task, focus on what you did (listened, found common ground, proposed a solution), give the result, and what you learned. Do not blame the other person."
+ },
+ {
+  "id": "hr-05",
+  "domain": "hr",
+  "topic": "failure",
+  "difficulty": "medium",
+  "type": "behavioral",
+  "question": "Describe a mistake you made in a project and what you learned from it.",
+  "key_points": [
+   "owns the mistake",
+   "STAR structure",
+   "corrective action",
+   "specific lesson",
+   "changed behaviour afterwards"
+  ],
+  "reference_answer": "Take ownership of a real mistake, explain the impact, what you did to fix it, and what you changed afterwards so it does not repeat."
+ },
+ {
+  "id": "hr-06",
+  "domain": "hr",
+  "topic": "project",
+  "difficulty": "medium",
+  "type": "behavioral",
+  "question": "Explain one project you are proud of and your role in it.",
+  "key_points": [
+   "problem the project solved",
+   "your specific role and contributions",
+   "technical choices and reasons",
+   "a challenge and how you solved it",
+   "result or impact"
+  ],
+  "reference_answer": "Describe the problem, your exact role, the key technical choices and why, a challenge you overcame, and the outcome, ideally measurable."
+ },
+ {
+  "id": "hr-07",
+  "domain": "hr",
+  "topic": "motivation",
+  "difficulty": "easy",
+  "type": "behavioral",
+  "question": "Why do you want to work at our company?",
+  "key_points": [
+   "shows research about the company",
+   "connects company work to own skills and goals",
+   "specific, not generic",
+   "enthusiasm"
+  ],
+  "reference_answer": "Show you researched the company: mention specific work, products or values, and connect them to your skills and career goals."
+ },
+ {
+  "id": "hr-08",
+  "domain": "hr",
+  "topic": "etiquette",
+  "difficulty": "easy",
+  "type": "concept",
+  "question": "What should you do to prepare for an online interview on the day?",
+  "key_points": [
+   "test camera, microphone and internet",
+   "join 5 minutes early",
+   "quiet room, plain background, good lighting",
+   "professional dress",
+   "keep CV and questions for interviewer ready"
+  ],
+  "reference_answer": "Test your camera, microphone and connection beforehand, join a few minutes early from a quiet, well-lit room with a plain background, dress professionally, and keep your CV and questions for the interviewer at hand."
+ },
+ {
+  "id": "dsa-13",
+  "domain": "dsa",
+  "topic": "recursion",
+  "difficulty": "easy",
+  "type": "concept",
+  "question": "What are the two essential parts of every recursive function, and what happens if one is missing?",
+  "key_points": [
+   "base case that stops the recursion",
+   "recursive step that moves toward the base case",
+   "each call uses a stack frame on the call stack",
+   "missing or unreachable base case gives infinite recursion and stack overflow"
+  ],
+  "reference_answer": "Every recursive function needs a base case that returns without recursing, and a recursive step that makes the problem smaller so it reaches the base case. Each call adds a frame to the call stack; without a reachable base case the calls never stop and the program crashes with a stack overflow (RecursionError in Python).",
+  "related_problem": "Climbing Stairs"
+ },
+ {
+  "id": "dsa-14",
+  "domain": "dsa",
+  "topic": "recursion tree",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "Draw the recursion tree for a naive recursive Fibonacci fib(n) = fib(n-1) + fib(n-2). What is its time complexity, and how does memoization change the tree?",
+  "key_points": [
+   "root fib(n) with two children fib(n-1) and fib(n-2)",
+   "tree depth about n, branching factor 2",
+   "about 2^n calls: O(2^n) time",
+   "same subproblems repeated (e.g. fib(n-2) computed many times)",
+   "memoization stores results so each fib(k) is computed once: O(n) time",
+   "space O(n) for the call stack / memo"
+  ],
+  "reference_answer": "Each call fib(k) branches into fib(k-1) and fib(k-2), so the tree has depth about n and roughly doubles at each level: O(2^n) time (more precisely about 1.6^n). The same subproblems appear many times, for example fib(n-2) is computed in two branches. With memoization each fib(k) is computed once and later calls read the cache, so the tree collapses to a chain of n distinct calls: O(n) time and O(n) space.",
+  "related_problem": "Climbing Stairs"
+ },
+ {
+  "id": "dsa-15",
+  "domain": "dsa",
+  "topic": "recursion tree",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "Use a recursion tree to explain why merge sort runs in O(n log n) time.",
+  "key_points": [
+   "recurrence T(n) = 2T(n/2) + O(n)",
+   "each level splits the array in half",
+   "about log2(n) levels",
+   "total merge work per level is O(n)",
+   "levels x work per level = O(n log n)"
+  ],
+  "reference_answer": "Merge sort splits the array into two halves and merges them in linear time: T(n) = 2T(n/2) + cn. In the recursion tree the root does cn work, the next level has two nodes doing cn/2 each (cn total), the next four nodes doing cn/4 each (cn total), and so on. The size halves each level, so there are about log2(n) levels, each costing cn: O(n log n) in total."
+ },
+ {
+  "id": "dsa-16",
+  "domain": "dsa",
+  "topic": "recursion tree",
+  "difficulty": "hard",
+  "type": "concept",
+  "question": "How do you find the time complexity of a recursive algorithm using a recursion tree? Apply it to T(n) = T(n/2) + O(1) and to T(n) = 2T(n-1) + O(1).",
+  "key_points": [
+   "draw calls as nodes; label each node with the work done outside recursive calls",
+   "sum the work level by level, then over all levels",
+   "depth = how many times n shrinks before the base case",
+   "T(n)=T(n/2)+1: one branch, log n levels, O(log n) (binary search)",
+   "T(n)=2T(n-1)+1: two branches, n levels, 2^n nodes, O(2^n)",
+   "space complexity = maximum depth of the tree (call stack)"
+  ],
+  "reference_answer": "Draw each call as a node labelled with the non-recursive work it does, add the work level by level, then add up all levels; the depth is how many steps it takes to reach the base case. T(n) = T(n/2) + 1 has one child per node and log n levels of constant work: O(log n), as in binary search. T(n) = 2T(n-1) + 1 doubles at each of n levels, giving about 2^n nodes: O(2^n). Space is the maximum depth of the tree, because that is how deep the call stack grows."
+ },
+ {
+  "id": "dsa-17",
+  "domain": "dsa",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "How would you generate all subsets of a set of distinct numbers using backtracking? What does its recursion tree look like?",
+  "key_points": [
+   "at each element choose to include or exclude it",
+   "recursion tree is binary with depth n",
+   "2^n leaves = 2^n subsets",
+   "add the current path, recurse, then undo the choice (backtrack)",
+   "O(n * 2^n) time including copying subsets"
+  ],
+  "reference_answer": "Process elements one by one; for each, branch into 'include it' and 'exclude it'. The recursion tree is a binary tree of depth n whose 2^n leaves are the subsets. Implement with a path list: append the element, recurse, then pop it to undo the choice (backtrack). Copying each subset gives O(n * 2^n) time.",
+  "related_problem": "Subsets"
+ },
+ {
+  "id": "dsa-18",
+  "domain": "dsa",
+  "topic": "backtracking",
+  "difficulty": "hard",
+  "type": "concept",
+  "question": "How would you generate all permutations of n distinct numbers, and how many leaves does the recursion tree have?",
+  "key_points": [
+   "choose an unused element for each position",
+   "track used elements (boolean array or swapping)",
+   "undo the choice after recursing",
+   "first level n branches, next n-1, ...",
+   "n! leaves; O(n * n!) time"
+  ],
+  "reference_answer": "Build the permutation position by position: at each level choose any unused element, mark it used, recurse, then unmark it (backtrack). The root has n branches, each child n-1, and so on, so the tree has n! leaves and generating them all takes O(n * n!) time.",
+  "related_problem": "Permutations"
+ },
+ {
+  "id": "dsa-19",
+  "domain": "dsa",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "Given a list of intervals, how do you merge all overlapping intervals? Why does sorting first make it work?",
+  "key_points": [
+   "sort intervals by start time",
+   "keep a current merged interval",
+   "if next start <= current end, extend end to max(end, next end)",
+   "otherwise push current and start a new one",
+   "O(n log n) for sorting"
+  ],
+  "reference_answer": "Sort intervals by start. Walk through them keeping the last merged interval: if the next interval starts before or at its end, extend the end to the maximum of both ends; otherwise start a new merged interval. Sorting guarantees any interval that can overlap the current one comes next, so one pass suffices. O(n log n) time.",
+  "related_problem": "Merge Intervals"
+ },
+ {
+  "id": "dsa-20",
+  "domain": "dsa",
+  "topic": "searching",
+  "difficulty": "hard",
+  "type": "concept",
+  "question": "Explain 'binary search on the answer' with an example.",
+  "key_points": [
+   "the answer lies in a numeric range",
+   "a check function is monotonic (false...false true...true)",
+   "binary search over the range using the check",
+   "example: minimum capacity / minimum speed problems",
+   "O(log(range) x cost of check)"
+  ],
+  "reference_answer": "When the answer is a number in a known range and a yes/no check is monotonic (if capacity c works, any larger capacity also works), binary search over the range: test the middle value, keep the half that can still contain the smallest working value. Example: minimum ship capacity to deliver packages in D days. Complexity is O(log(range) x cost of one check).",
+  "related_problem": "Search in Rotated Sorted Array"
+ },
+ {
+  "id": "dbms-13",
+  "domain": "dbms",
+  "topic": "transactions",
+  "difficulty": "hard",
+  "type": "concept",
+  "question": "Explain isolation levels and the anomalies each one prevents.",
+  "key_points": [
+   "dirty read, non-repeatable read, phantom read",
+   "Read Uncommitted allows all",
+   "Read Committed prevents dirty reads",
+   "Repeatable Read prevents non-repeatable reads",
+   "Serializable prevents phantoms",
+   "stronger isolation reduces concurrency"
+  ],
+  "reference_answer": "Dirty read: reading uncommitted data. Non-repeatable read: a row changes between two reads in one transaction. Phantom read: new rows appear in a repeated range query. Read Uncommitted allows all three; Read Committed prevents dirty reads; Repeatable Read also prevents non-repeatable reads; Serializable prevents phantoms too. Stronger levels mean fewer anomalies but less concurrency."
+ },
+ {
+  "id": "system_design-09",
+  "domain": "system_design",
+  "topic": "consistency",
+  "difficulty": "medium",
+  "type": "concept",
+  "question": "What does the CAP theorem say, and how does it affect design choices?",
+  "key_points": [
+   "consistency, availability, partition tolerance",
+   "during a network partition choose consistency or availability",
+   "partitions are unavoidable in distributed systems",
+   "banking prefers consistency; feeds prefer availability",
+   "eventual consistency"
+  ],
+  "reference_answer": "In a distributed system, when a network partition happens you must choose between consistency (every read sees the latest write) and availability (every request gets a response). Since partitions cannot be ruled out, real choices are CP or AP: banking favours consistency, while social feeds favour availability with eventual consistency."
+ }
+]
